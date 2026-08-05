@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jogo de Escolhas</title>
+  <title>Jogo de Escolhas Divertido</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,8 +12,8 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background-color: #121212;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle, #1e272e, #121212);
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -39,57 +39,102 @@
 
     /* Tela Inicial */
     h1 {
-      font-size: 2.5rem;
+      font-size: 3rem;
       margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0be881; /* Cor de destaque */
+      text-shadow: 0 0 10px rgba(11, 232, 129, 0.7); /* Efeito neon */
+      animation: pulsate 2s infinite alternate; /* Título pulsando */
     }
 
+    /* Estilização melhorada para o botão "Jogar" */
     .btn-play {
-      padding: 12px 24px;
-      font-size: 1.2rem;
+      padding: 15px 30px;
+      font-size: 1.3rem;
       background-color: #ff4757;
       color: white;
       border: none;
-      border-radius: 6px;
+      border-radius: 50px; /* Bordas arredondadas */
       cursor: pointer;
       position: absolute;
-      transition: top 0.2s ease, left 0.2s ease;
+      box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); /* Sombra do botão */
+      transition: all 0.2s ease; /* Transições suaves para movimentos */
+    }
+
+    /* Efeito ao passar o mouse sobre o botão "Jogar" */
+    .btn-play:hover {
+        background-color: #ff6b81;
+        box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        transform: scale(1.05); /* Pequeno aumento */
     }
 
     .hidden-option {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      font-size: 9px;
-      color: #555555;
+      bottom: 12px;
+      right: 12px;
+      font-size: 10px;
+      color: #777; /* Cor sutil */
       cursor: pointer;
       user-select: none;
+      transition: color 0.3s ease;
     }
 
     .hidden-option:hover {
-      color: #888888;
+      color: #0be881; /* Destaque ao passar o mouse */
     }
 
     /* Tela de Jogo / Votação */
+    h2 {
+        font-size: 2.2rem;
+        margin-bottom: 2.5rem;
+        color: #ffdd59; /* Outra cor de destaque */
+    }
+
     .choices-container {
       display: flex;
-      gap: 20px;
+      gap: 30px;
       margin-top: 2rem;
     }
 
+    /* Botões de escolha melhorados */
     .choice-btn {
-      padding: 20px 40px;
-      font-size: 1.5rem;
+      padding: 25px 50px;
+      font-size: 1.6rem;
       background-color: #2ed573;
       color: white;
-      border: none;
-      border-radius: 8px;
+      border: 3px solid transparent; /* Borda invisível para o hover */
+      border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.1s;
+      box-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
+      transition: all 0.2s ease;
     }
 
+    /* Efeitos ao passar o mouse nos botões de escolha */
     .choice-btn:hover {
-      transform: scale(1.05);
+      transform: translateY(-5px); /* Movimento para cima */
+      box-shadow: 0 8px 25px rgba(46, 213, 115, 0.5);
+      border-color: rgba(255, 255, 255, 0.3); /* Borda sutil branca */
     }
+
+    /* Efeito ao clicar nos botões de escolha */
+    .choice-btn:active {
+        transform: translateY(1px); /* Feedback tátil de clique */
+        box-shadow: 0 2px 8px rgba(46, 213, 115, 0.3);
+    }
+
+    /* Tela de Fim de jogo */
+    #winner-text {
+        color: #ef5777; /* Cor do vencedor final */
+        font-weight: bold;
+    }
+
+    /* Animação para o título pulsante */
+    @keyframes pulsate {
+      0% { text-shadow: 0 0 10px rgba(11, 232, 129, 0.7); }
+      100% { text-shadow: 0 0 20px rgba(11, 232, 129, 1), 0 0 30px rgba(11, 232, 129, 0.8); }
+    }
+
   </style>
 </head>
 <body>
@@ -97,6 +142,7 @@
   <!-- Tela 1: Inicial -->
   <div id="screen-home" class="screen active">
     <h1>Bem-vindo ao Jogo</h1>
+    <!-- O botão agora é posicionado pelo JavaScript para evitar sobreposição -->
     <button id="fake-btn" class="btn-play">Jogar</button>
     <span id="secret-btn" class="hidden-option">Jogar pra se divertir</span>
   </div>
@@ -140,20 +186,33 @@
     const optionABtn = document.getElementById('option-a');
     const optionBBtn = document.getElementById('option-b');
     const winnerText = document.getElementById('winner-text');
+    const titleHome = document.querySelector('#screen-home h1');
 
-    // Centraliza o botão falso inicialmente
-    fakeBtn.style.top = '50%';
-    fakeBtn.style.left = '50%';
-    fakeBtn.style.transform = 'translate(-50%, -50%)';
+    // Função para posicionar o botão "Jogar" sem cobrir o título
+    function positionPlayButton() {
+        // Altura do título e margem aproximada
+        const titleHeight = titleHome.offsetHeight + parseInt(window.getComputedStyle(titleHome).marginBottom);
+        
+        // Área disponível abaixo do título
+        const availableHeight = window.innerHeight - titleHeight - 60; // 60 de folga
+        const availableWidth = window.innerWidth - fakeBtn.offsetWidth - 20; // 20 de folga
+
+        // Posiciona o botão em um local aleatório dentro da área disponível abaixo do título
+        const randomX = Math.random() * availableWidth + 10;
+        const randomY = titleHeight + Math.random() * availableHeight + 10;
+
+        fakeBtn.style.left = `${randomX}px`;
+        fakeBtn.style.top = `${randomY}px`;
+    }
+
+    // Posiciona o botão inicialmente
+    positionPlayButton();
 
     // Move o botão "Jogar" para um lugar aleatório quando clicado
     fakeBtn.addEventListener('click', () => {
+      // Remove o posicionamento fixo inicial (translate) se hover
       fakeBtn.style.transform = 'none';
-      const randomX = Math.floor(Math.random() * (window.innerWidth - 100));
-      const randomY = Math.floor(Math.random() * (window.innerHeight - 50));
-      
-      fakeBtn.style.left = `${randomX}px`;
-      fakeBtn.style.top = `${randomY}px`;
+      positionPlayButton();
     });
 
     // Inicia o jogo ao clicar na opção secreta
@@ -176,17 +235,38 @@
       }
     }
 
-    // Seleção das opções
+    // Seleção das opções com efeito sonoro visual (opcional)
     optionABtn.addEventListener('click', () => {
-      currentIndex++;
-      loadNextMatch();
+        animateChoice(optionABtn);
+        setTimeout(() => {
+            currentIndex++;
+            loadNextMatch();
+        }, 150); // Aguarda a animação
     });
 
     optionBBtn.addEventListener('click', () => {
-      currentWinner = participants[currentIndex];
-      currentIndex++;
-      loadNextMatch();
+        animateChoice(optionBBtn);
+        setTimeout(() => {
+            currentWinner = participants[currentIndex];
+            currentIndex++;
+            loadNextMatch();
+        }, 150); // Aguarda a animação
     });
+
+    // Função simples para animar o clique na escolha
+    function animateChoice(btn) {
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            btn.style.transform = 'scale(1.05)';
+        }, 50);
+        setTimeout(() => {
+            btn.style.transform = 'translateY(-5px)'; // Volta ao hover
+        }, 150);
+    }
+
+    // Reposiciona o botão "Jogar" se a janela for redimensionada
+    window.addEventListener('resize', positionPlayButton);
+
   </script>
 </body>
 </html>
