@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Escolhas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Telas */
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Tela Inicial */
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-play {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      background-color: #ff4757;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      position: absolute;
+      transition: top 0.2s ease, left 0.2s ease;
+    }
+
+    .hidden-option {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-size: 9px;
+      color: #555555;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hidden-option:hover {
+      color: #888888;
+    }
+
+    /* Tela de Jogo / Votação */
+    .choices-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 2rem;
+    }
+
+    .choice-btn {
+      padding: 20px 40px;
+      font-size: 1.5rem;
+      background-color: #2ed573;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .choice-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela 1: Inicial -->
+  <div id="screen-home" class="screen active">
+    <h1>Bem-vindo ao Jogo</h1>
+    <button id="fake-btn" class="btn-play">Jogar</button>
+    <span id="secret-btn" class="hidden-option">Jogar pra se divertir</span>
+  </div>
+
+  <!-- Tela 2: Escolhas -->
+  <div id="screen-game" class="screen">
+    <h2>Quem você prefere?</h2>
+    <div class="choices-container">
+      <button id="option-a" class="choice-btn"></button>
+      <button id="option-b" class="choice-btn"></button>
+    </div>
+  </div>
+
+  <!-- Tela 3: Fim de jogo -->
+  <div id="screen-end" class="screen">
+    <h2 id="winner-text"></h2>
+  </div>
+
+  <script>
+    // Lista de participantes na ordem solicitada
+    const participants = [
+      "Vera",
+      "Patricia",
+      "Bia",
+      "Luz",
+      "Cecilia",
+      "Homem de Boina",
+      "Jdconho",
+      "MARCELA",
+      "Raissa"
+    ];
+
+    let currentWinner = participants[0];
+    let currentIndex = 1;
+
+    const fakeBtn = document.getElementById('fake-btn');
+    const secretBtn = document.getElementById('secret-btn');
+    const screenHome = document.getElementById('screen-home');
+    const screenGame = document.getElementById('screen-game');
+    const screenEnd = document.getElementById('screen-end');
+    const optionABtn = document.getElementById('option-a');
+    const optionBBtn = document.getElementById('option-b');
+    const winnerText = document.getElementById('winner-text');
+
+    // Centraliza o botão falso inicialmente
+    fakeBtn.style.top = '50%';
+    fakeBtn.style.left = '50%';
+    fakeBtn.style.transform = 'translate(-50%, -50%)';
+
+    // Move o botão "Jogar" para um lugar aleatório quando clicado
+    fakeBtn.addEventListener('click', () => {
+      fakeBtn.style.transform = 'none';
+      const randomX = Math.floor(Math.random() * (window.innerWidth - 100));
+      const randomY = Math.floor(Math.random() * (window.innerHeight - 50));
+      
+      fakeBtn.style.left = `${randomX}px`;
+      fakeBtn.style.top = `${randomY}px`;
+    });
+
+    // Inicia o jogo ao clicar na opção secreta
+    secretBtn.addEventListener('click', () => {
+      screenHome.classList.remove('active');
+      screenGame.classList.add('active');
+      loadNextMatch();
+    });
+
+    // Carrega a disputa atual
+    function loadNextMatch() {
+      if (currentIndex < participants.length) {
+        optionABtn.textContent = currentWinner;
+        optionBBtn.textContent = participants[currentIndex];
+      } else {
+        // Fim da lista
+        screenGame.classList.remove('active');
+        screenEnd.classList.add('active');
+        winnerText.textContent = `Vencedor(a) final: ${currentWinner}!`;
+      }
+    }
+
+    // Seleção das opções
+    optionABtn.addEventListener('click', () => {
+      currentIndex++;
+      loadNextMatch();
+    });
+
+    optionBBtn.addEventListener('click', () => {
+      currentWinner = participants[currentIndex];
+      currentIndex++;
+      loadNextMatch();
+    });
+  </script>
+</body>
+</html>
