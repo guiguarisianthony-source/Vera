@@ -13,13 +13,31 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: radial-gradient(circle, #1e272e, #121212);
+      background: radial-gradient(circle at center, #1b2038, #0b0d19);
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
+    }
+
+    /* Partículas de Fundo Animadas */
+    .bg-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp 8s infinite linear;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
     }
 
     /* Telas */
@@ -28,6 +46,8 @@
       width: 100%;
       height: 100%;
       position: relative;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
     }
 
     .active {
@@ -35,6 +55,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      opacity: 1;
     }
 
     /* Tela Inicial */
@@ -42,31 +63,34 @@
       font-size: 3rem;
       margin-bottom: 2rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #0be881; /* Cor de destaque */
-      text-shadow: 0 0 10px rgba(11, 232, 129, 0.7); /* Efeito neon */
-      animation: pulsate 2s infinite alternate; /* Título pulsando */
+      letter-spacing: 3px;
+      color: #70a1ff;
+      text-shadow: 0 0 15px rgba(112, 161, 255, 0.6);
+      animation: titlePulse 2.5s infinite alternate ease-in-out;
     }
 
-    /* Estilização melhorada para o botão "Jogar" */
+    @keyframes titlePulse {
+      0% { text-shadow: 0 0 10px rgba(112, 161, 255, 0.4); transform: scale(1); }
+      100% { text-shadow: 0 0 25px rgba(112, 161, 255, 0.9), 0 0 35px rgba(255, 255, 255, 0.5); transform: scale(1.03); }
+    }
+
+    /* Botão "Jogar" Fujão */
     .btn-play {
-      padding: 15px 30px;
+      padding: 15px 35px;
       font-size: 1.3rem;
-      background-color: #ff4757;
+      font-weight: bold;
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
       color: white;
       border: none;
-      border-radius: 50px; /* Bordas arredondadas */
+      border-radius: 50px;
       cursor: pointer;
       position: absolute;
-      box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); /* Sombra do botão */
-      transition: all 0.2s ease; /* Transições suaves para movimentos */
+      box-shadow: 0 5px 20px rgba(255, 71, 87, 0.5);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    /* Efeito ao passar o mouse sobre o botão "Jogar" */
     .btn-play:hover {
-        background-color: #ff6b81;
-        box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
-        transform: scale(1.05); /* Pequeno aumento */
+      box-shadow: 0 8px 25px rgba(255, 71, 87, 0.8);
     }
 
     .hidden-option {
@@ -74,75 +98,101 @@
       bottom: 12px;
       right: 12px;
       font-size: 10px;
-      color: #777; /* Cor sutil */
+      color: #666;
       cursor: pointer;
       user-select: none;
-      transition: color 0.3s ease;
+      transition: color 0.3s ease, transform 0.2s ease;
     }
 
     .hidden-option:hover {
-      color: #0be881; /* Destaque ao passar o mouse */
+      color: #70a1ff;
+      transform: scale(1.1);
     }
 
     /* Tela de Jogo / Votação */
     h2 {
-        font-size: 2.2rem;
-        margin-bottom: 2.5rem;
-        color: #ffdd59; /* Outra cor de destaque */
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+      color: #f1f2f6;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
     }
 
     .choices-container {
       display: flex;
       gap: 30px;
-      margin-top: 2rem;
+      margin-top: 1rem;
     }
 
-    /* Botões de escolha melhorados */
+    /* Botões de escolha (Sem Verde) */
     .choice-btn {
-      padding: 25px 50px;
+      padding: 22px 45px;
       font-size: 1.6rem;
-      background-color: #2ed573;
+      font-weight: 600;
+      background: linear-gradient(135deg, #3742fa, #5352ed);
       color: white;
-      border: 3px solid transparent; /* Borda invisível para o hover */
-      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(46, 213, 115, 0.3);
-      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(55, 66, 250, 0.35);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    /* Efeitos ao passar o mouse nos botões de escolha */
     .choice-btn:hover {
-      transform: translateY(-5px); /* Movimento para cima */
-      box-shadow: 0 8px 25px rgba(46, 213, 115, 0.5);
-      border-color: rgba(255, 255, 255, 0.3); /* Borda sutil branca */
+      transform: translateY(-7px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(83, 82, 237, 0.6);
+      border-color: rgba(255, 255, 255, 0.4);
+      background: linear-gradient(135deg, #5352ed, #70a1ff);
     }
 
-    /* Efeito ao clicar nos botões de escolha */
     .choice-btn:active {
-        transform: translateY(1px); /* Feedback tátil de clique */
-        box-shadow: 0 2px 8px rgba(46, 213, 115, 0.3);
+      transform: translateY(-2px) scale(0.98);
     }
 
-    /* Tela de Fim de jogo */
-    #winner-text {
-        color: #ef5777; /* Cor do vencedor final */
-        font-weight: bold;
+    /* Tela de Fim de Jogo */
+    .end-card {
+      text-align: center;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
-    /* Animação para o título pulsante */
-    @keyframes pulsate {
-      0% { text-shadow: 0 0 10px rgba(11, 232, 129, 0.7); }
-      100% { text-shadow: 0 0 20px rgba(11, 232, 129, 1), 0 0 30px rgba(11, 232, 129, 0.8); }
+    .boa-title {
+      font-size: 3.5rem;
+      color: #ff7f50;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(255, 127, 80, 0.6);
     }
 
+    .final-result {
+      font-size: 2rem;
+      color: #ffffff;
+    }
+
+    .winner-name {
+      color: #70a1ff;
+      font-weight: bold;
+      text-decoration: underline;
+      text-shadow: 0 0 12px rgba(112, 161, 255, 0.8);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Partículas no Fundo -->
+  <div class="bg-particle" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="bg-particle" style="left: 25%; animation-delay: 2s;"></div>
+  <div class="bg-particle" style="left: 45%; animation-delay: 4s;"></div>
+  <div class="bg-particle" style="left: 70%; animation-delay: 1s;"></div>
+  <div class="bg-particle" style="left: 85%; animation-delay: 3s;"></div>
+
   <!-- Tela 1: Inicial -->
   <div id="screen-home" class="screen active">
     <h1>Bem-vindo ao Jogo</h1>
-    <!-- O botão agora é posicionado pelo JavaScript para evitar sobreposição -->
     <button id="fake-btn" class="btn-play">Jogar</button>
     <span id="secret-btn" class="hidden-option">Jogar pra se divertir</span>
   </div>
@@ -158,11 +208,13 @@
 
   <!-- Tela 3: Fim de jogo -->
   <div id="screen-end" class="screen">
-    <h2 id="winner-text"></h2>
+    <div class="end-card">
+      <h1 class="boa-title">Boa!</h1>
+      <p class="final-result">SUA escolha final foi <span id="winner-name" class="winner-name"></span></p>
+    </div>
   </div>
 
   <script>
-    // Lista de participantes na ordem solicitada
     const participants = [
       "Vera",
       "Patricia",
@@ -185,88 +237,67 @@
     const screenEnd = document.getElementById('screen-end');
     const optionABtn = document.getElementById('option-a');
     const optionBBtn = document.getElementById('option-b');
-    const winnerText = document.getElementById('winner-text');
+    const winnerNameSpan = document.getElementById('winner-name');
     const titleHome = document.querySelector('#screen-home h1');
 
-    // Função para posicionar o botão "Jogar" sem cobrir o título
+    // Posicionamento do botão fujão sem cobrir o título
     function positionPlayButton() {
-        // Altura do título e margem aproximada
-        const titleHeight = titleHome.offsetHeight + parseInt(window.getComputedStyle(titleHome).marginBottom);
-        
-        // Área disponível abaixo do título
-        const availableHeight = window.innerHeight - titleHeight - 60; // 60 de folga
-        const availableWidth = window.innerWidth - fakeBtn.offsetWidth - 20; // 20 de folga
+      const titleHeight = titleHome.offsetHeight + parseInt(window.getComputedStyle(titleHome).marginBottom);
+      const availableHeight = window.innerHeight - titleHeight - 80;
+      const availableWidth = window.innerWidth - fakeBtn.offsetWidth - 40;
 
-        // Posiciona o botão em um local aleatório dentro da área disponível abaixo do título
-        const randomX = Math.random() * availableWidth + 10;
-        const randomY = titleHeight + Math.random() * availableHeight + 10;
+      const randomX = Math.max(20, Math.random() * availableWidth);
+      const randomY = titleHeight + Math.max(20, Math.random() * availableHeight);
 
-        fakeBtn.style.left = `${randomX}px`;
-        fakeBtn.style.top = `${randomY}px`;
+      fakeBtn.style.left = `${randomX}px`;
+      fakeBtn.style.top = `${randomY}px`;
     }
 
-    // Posiciona o botão inicialmente
     positionPlayButton();
 
-    // Move o botão "Jogar" para um lugar aleatório quando clicado
     fakeBtn.addEventListener('click', () => {
-      // Remove o posicionamento fixo inicial (translate) se hover
       fakeBtn.style.transform = 'none';
       positionPlayButton();
     });
 
-    // Inicia o jogo ao clicar na opção secreta
+    // Transição de tela
+    function switchScreen(from, to) {
+      from.style.opacity = '0';
+      setTimeout(() => {
+        from.classList.remove('active');
+        to.classList.add('active');
+        setTimeout(() => {
+          to.style.opacity = '1';
+        }, 50);
+      }, 400);
+    }
+
     secretBtn.addEventListener('click', () => {
-      screenHome.classList.remove('active');
-      screenGame.classList.add('active');
+      switchScreen(screenHome, screenGame);
       loadNextMatch();
     });
 
-    // Carrega a disputa atual
     function loadNextMatch() {
       if (currentIndex < participants.length) {
         optionABtn.textContent = currentWinner;
         optionBBtn.textContent = participants[currentIndex];
       } else {
-        // Fim da lista
-        screenGame.classList.remove('active');
-        screenEnd.classList.add('active');
-        winnerText.textContent = `Vencedor(a) final: ${currentWinner}!`;
+        switchScreen(screenGame, screenEnd);
+        winnerNameSpan.textContent = currentWinner;
       }
     }
 
-    // Seleção das opções com efeito sonoro visual (opcional)
-    optionABtn.addEventListener('click', () => {
-        animateChoice(optionABtn);
-        setTimeout(() => {
-            currentIndex++;
-            loadNextMatch();
-        }, 150); // Aguarda a animação
-    });
-
-    optionBBtn.addEventListener('click', () => {
-        animateChoice(optionBBtn);
-        setTimeout(() => {
-            currentWinner = participants[currentIndex];
-            currentIndex++;
-            loadNextMatch();
-        }, 150); // Aguarda a animação
-    });
-
-    // Função simples para animar o clique na escolha
-    function animateChoice(btn) {
-        btn.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            btn.style.transform = 'scale(1.05)';
-        }, 50);
-        setTimeout(() => {
-            btn.style.transform = 'translateY(-5px)'; // Volta ao hover
-        }, 150);
+    // Clique nas opções com animação
+    function handleChoice(selectedWinner) {
+      currentWinner = selectedWinner;
+      currentIndex++;
+      loadNextMatch();
     }
 
-    // Reposiciona o botão "Jogar" se a janela for redimensionada
-    window.addEventListener('resize', positionPlayButton);
+    optionABtn.addEventListener('click', () => handleChoice(currentWinner));
+    optionBBtn.addEventListener('click', () => handleChoice(participants[currentIndex]));
 
+    window.addEventListener('resize', positionPlayButton);
   </script>
 </body>
 </html>
